@@ -1,0 +1,22 @@
+use companyDb;
+drop table employees;
+create table employees(employee_id int primary key,employee_name varchar(40)not null,age int check(age>=18),department varchar(40)default'not assigned',salary decimal(10,2)check(salary>0),city varchar(40),joining_date date);
+insert into employees(employee_id,employee_name,age,salary,city,joining_date) values(105,"jana",19,30000,"banglore","2026-11-09"),(106,"sowmi",20,33000,"chennai","2025-07-11"),(107,"sara",21,35000,"salem","2025-06-23"),(108,"viji",22,36000,"trichy","2026-09-04"),(109,"mona",23,28000,"cbe","2024-09-17"),(110,"raji",25,29000,"manali","2024-08-11");
+update employees set salary=31000 where employee_id=105;
+delete from employees where employee_id=110;
+select*from employees;
+select*from employees where salary>30000;
+update employees set department="it" where employee_id=107;
+select*from employees order by salary desc;
+select avg(salary)from employees;
+select min(salary)from employees;
+select max(salary)from employees;
+select avg(salary)from employees where salary>35000;
+update employees set department="aws" where employee_id=105;
+update employees set department="java" where employee_id=106;
+update employees set department="devops" where employee_id=108;
+update employees set department="eee" where employee_id=109;
+update employees set department="cse" where employee_id=110;
+select*from employees order by salary desc;
+
+select count(department)from employees;
